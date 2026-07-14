@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Climate Control System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌡️ Climate Control System</h1>
+            <p>Smart Automated Environmental Management</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Main Control Panel -->
+            <div class="card">
+                <h2>Main Control</h2>
+                
+                <div class="power-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="powerToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <p style="text-align: center; color: #666; margin-top: -10px;">Power</p>
+
+                <div class="control-section">
+                    <div class="control-label">
+                        <span>Target Temperature</span>
+                        <span id="tempValue">22°C</span>
+                    </div>
+                    <input type="range" id="tempSlider" class="slider" min="16" max="32" value="22" step="0.5">
+                    <div class="slider-labels">
+                        <span>16°C</span>
+                        <span>32°C</span>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <div class="control-label">
+                        <span>Target Humidity</span>
+                        <span id="humidityValue">50%</span>
+                    </div>
+                    <input type="range" id="humiditySlider" class="slider" min="20" max="80" value="50" step="5">
+                    <div class="slider-labels">
+                        <span>20%</span>
+                        <span>80%</span>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <div class="control-label">
+                        <span>Ambient Temperature</span>
+                        <span id="ambientValue">30°C</span>
+                    </div>
+                    <input type="range" id="ambientSlider" class="slider" min="15" max="45" value="30" step="1">
+                    <div class="slider-labels">
+                        <span>15°C</span>
+                        <span>45°C</span>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label class="control-label">Operating Mode</label>
+                    <div class="mode-buttons">
+                        <button class="button btn-secondary active" data-mode="cool" title="Cool Mode">
+                            <span class="mode-icon">❄️</span>
+                            <span class="mode-name">Cool</span>
+                        </button>
+                        <button class="button btn-secondary" data-mode="heat" title="Heat Mode">
+                            <span class="mode-icon">🔥</span>
+                            <span class="mode-name">Heat</span>
+                        </button>
+                        <button class="button btn-secondary" data-mode="auto" title="Auto Mode">
+                            <span class="mode-icon">🔄</span>
+                            <span class="mode-name">Auto</span>
+                        </button>
+                        <button class="button btn-secondary" data-mode="fan" title="Fan Only">
+                            <span class="mode-icon">💨</span>
+                            <span class="mode-name">Fan</span>
+                        </button>
+                        <button class="button btn-secondary" data-mode="dry" title="Dry Mode">
+                            <span class="mode-icon">💧</span>
+                            <span class="mode-name">Dry</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label class="control-label">Fan Speed</label>
+                    <div class="fan-buttons">
+                        <button class="button btn-secondary" data-fan="low" title="Low Speed">
+                            <span>🔇</span> Low
+                        </button>
+                        <button class="button btn-secondary" data-fan="medium" title="Medium Speed">
+                            <span>🔉</span> Med
+                        </button>
+                        <button class="button btn-secondary" data-fan="high" title="High Speed">
+                            <span>🔊</span> High
+                        </button>
+                        <button class="button btn-secondary active" data-fan="auto" title="Auto Speed">
+                            <span>⚙️</span> Auto
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label class="control-label">Advanced Features</label>
+                    <div class="feature-buttons">
+                        <button class="button btn-secondary" id="ecoBtn" title="Energy Saving Mode">
+                            <span>🌱</span> Eco
+                        </button>
+                        <button class="button btn-secondary" id="sleepBtn" title="Sleep Mode">
+                            <span>😴</span> Sleep
+                        </button>
+                        <button class="button btn-secondary" id="purifierBtn" title="Air Purifier">
+                            <span>💨</span> Purifier
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Panel -->
+            <div class="card">
+                <h2>System Status</h2>
+                
+                <div class="main-status">
+                    <div class="temperature-display">
+                        <div class="temp-value" id="currentTemp">22</div>
+                        <div class="temp-unit">°C</div>
+                    </div>
+                    <div class="status-subtitle">Current Temperature</div>
+                </div>
+
+                <div class="status-grid">
+                    <div class="status-item">
+                        <div class="status-item-icon">❄️</div>
+                        <div class="status-item-label">Operating Mode</div>
+                        <div class="status-item-value" id="modeStatus">Cool</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-item-icon">⚡</div>
+                        <div class="status-item-label">Compressor</div>
+                        <div class="status-item-value">
+                            <span class="indicator inactive" id="compressorIndicator"></span>
+                            <span id="compressorStatus">OFF</span>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-item-icon">💧</div>
+                        <div class="status-item-label">Humidity</div>
+                        <div class="status-item-value" id="humidityStatus">45%</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-item-icon">💨</div>
+                        <div class="status-item-label">Fan Speed</div>
+                        <div class="status-item-value" id="fanStatus">Auto</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-item-icon">🌍</div>
+                        <div class="status-item-label">Ambient Temp</div>
+                        <div class="status-item-value" id="ambientStatus">30°C</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-item-icon">📊</div>
+                        <div class="status-item-label">Air Quality</div>
+                        <div class="status-item-value" id="airQuality">85</div>
+                    </div>
+                </div>
+
+                <div class="energy-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-value" id="powerConsumption">0W</div>
+                        <div class="stat-label">Power Usage</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-value" id="energyUsed">0 kWh</div>
+                        <div class="stat-label">Total Energy</div>
+                    </div>
+                </div>
+
+                <div class="feature-status">
+                    <div class="feature-status-item">
+                        <span>🌱 Eco Mode:</span>
+                        <span id="ecoStatus" class="status-badge">OFF</span>
+                    </div>
+                    <div class="feature-status-item">
+                        <span>😴 Sleep Mode:</span>
+                        <span id="sleepStatus" class="status-badge">OFF</span>
+                    </div>
+                    <div class="feature-status-item">
+                        <span>💨 Purifier:</span>
+                        <span id="purifierStatus" class="status-badge">OFF</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="main-grid">
+            <div class="card">
+                <h2>🌡️ Temperature Trend (Last 20 readings)</h2>
+                <div class="chart-container">
+                    <canvas id="tempChart"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #667eea;"></span>
+                        <span>Temperature (°C)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>💧 Humidity Trend (Last 20 readings)</h2>
+                <div class="chart-container">
+                    <canvas id="humidityChart"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #764ba2;"></span>
+                        <span>Humidity (%)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Operation Log -->
+        <div class="card">
+            <div class="log-header">
+                <h2>📋 Operation Log</h2>
+                <button id="clearLogBtn" class="button btn-secondary" style="padding: 8px 12px; font-size: 0.9em;">Clear Log</button>
+            </div>
+            <div class="log-container" id="logContainer">
+                <div class="log-entry">
+                    <span class="log-time">12:00:00</span>
+                    <span class="log-message">System initialized and ready</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2024 Automated Climate Control System | Real-time Environmental Management</p>
+            <p>Status: <span id="connectionStatus" class="connection-online">● Online</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
